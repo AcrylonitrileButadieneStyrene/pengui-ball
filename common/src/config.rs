@@ -35,5 +35,5 @@ pub enum PermissionStatus {
     Yume1kki,
     Yume2kki,
     #[default]
-    Pending,
+    Permitted,
 }

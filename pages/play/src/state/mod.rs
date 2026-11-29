@@ -29,6 +29,7 @@ pub struct PlayState {
     pub session: SessionState,
     pub settings: settings::State,
     pub modal: RwSignal<Option<crate::modals::Modals>>,
+    pub menu: RwSignal<Option<crate::menu::ActiveContext>>,
 
     pub badges: crate::states::Badges,
     pub players: crate::states::Players,
@@ -56,6 +57,7 @@ impl PlayState {
             session: SessionState::default(),
             settings: settings::State::new(&game_id),
             modal: RwSignal::new(None),
+            menu: RwSignal::new(None),
 
             badges: Arc::new(crate::states::badges::Badges::new(&game_id)),
             players: Arc::new(crate::states::players::Players::new()),

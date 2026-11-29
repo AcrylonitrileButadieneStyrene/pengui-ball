@@ -185,7 +185,7 @@ fn Sync() -> impl IntoView {
                 leptos::task::spawn_local(download_save(
                     state.locations.game.clone(),
                     state.engine.frame,
-                    cloud.into(),
+                    cloud,
                 ));
             }
         }

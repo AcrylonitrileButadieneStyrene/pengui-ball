@@ -37,13 +37,31 @@ pub fn Author(uuid: Arc<str>, icon: AnyView) -> impl IntoView {
     };
 
     let name = move || {
-        author.system().read().as_ref().map_or_else(
-            || author.name().get().into_any(),
-            |system| {
-                author_name_with_system(author.name().get(), system, &state.locations.game)
-                    .into_any()
-            },
-        )
+        let game = &state.locations.game;
+        #[allow(clippy::option_if_let_else)]
+        let system = match &*author.system().read() {
+            Some(system) => &*system.clone(),
+            None => "default",
+        };
+
+        let uuid = uuid.clone();
+        let on_contextmenu = move |event: leptos::ev::MouseEvent| {
+            event.prevent_default();
+            state
+                .menu
+                .set(Some(crate::menu::ActiveContext::UserSelected(uuid.clone())));
+        };
+
+        view! {
+            <span
+                on:contextmenu=on_contextmenu
+                class=format!("{} theme-{game}-{system}", style::name)
+                style:background-image=format!("var(--{game}-{system}-gradient)")
+                style=("--shadow-color", format!("var(--{game}-{system}-shadow)"))
+            >
+                {author.name().get()}
+            </span>
+        }
     };
 
     view! {
@@ -52,16 +70,4 @@ pub fn Author(uuid: Arc<str>, icon: AnyView) -> impl IntoView {
         </div>
     }
     .into_any()
-}
-
-fn author_name_with_system(name: Option<Arc<str>>, system: &str, game: &str) -> impl IntoView {
-    view! {
-        <span
-            class=format!("{} theme-{game}-{system}", style::name)
-            style:background-image=format!("var(--{game}-{system}-gradient)")
-            style=("--shadow-color", format!("var(--{game}-{system}-shadow)"))
-        >
-            {name}
-        </span>
-    }
 }

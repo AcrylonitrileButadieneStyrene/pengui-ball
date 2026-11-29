@@ -11,6 +11,7 @@ mod components;
 mod game;
 mod header;
 mod layout;
+mod menu;
 mod mobile_controls;
 mod modals;
 mod sidebar;
@@ -70,6 +71,7 @@ pub fn Play() -> impl IntoView {
             <layout::Layout />
             <mobile_controls::MobileControls />
             <modals::Modals />
+            <menu::ContextMenu />
         </state::Provider>
 
         <PermissionDisclaimer permission />
@@ -85,7 +87,7 @@ fn PermissionDisclaimer(permission: common::config::PermissionStatus) -> impl In
         PermissionStatus::Yume1kki => "Pending approval from developer/publisher",
         PermissionStatus::Yume2kki => "Hosted with permission from the Yume 2kki developers",
         // PermissionStatus::CU => "Original disappointment by the YNOproject community",
-        PermissionStatus::Pending => "Hosted with permission from the developer(s)",
+        PermissionStatus::Permitted => "Hosted with permission from the developer(s)",
     };
     view! { <div>{text}</div> }
 }

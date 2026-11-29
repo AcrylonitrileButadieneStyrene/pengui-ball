@@ -1812,6 +1812,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "leptos-use-mouse"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "749d1a282016e4bbf6f118ee887f3cdf02969ab9ab29465e71c1d6dcced766a6"
+dependencies = [
+ "default-struct-builder",
+ "leptos",
+ "leptos-use-core",
+ "leptos-use-element",
+ "leptos-use-event-listener",
+ "leptos-use-window",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
 name = "leptos-use-now"
 version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2510,6 +2526,7 @@ dependencies = [
  "itertools 0.15.0",
  "jiff",
  "leptos",
+ "leptos-use-mouse",
  "leptos-use-signal-debounce-throttle",
  "leptos-use-storage",
  "leptos-use-websocket",
@@ -3224,6 +3241,7 @@ dependencies = [
  "futures",
  "image",
  "leptos",
+ "leptos-use-mouse",
  "leptos-use-signal-debounce-throttle",
  "leptos-use-storage",
  "leptos-use-websocket",
