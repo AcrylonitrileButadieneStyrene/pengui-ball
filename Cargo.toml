@@ -35,6 +35,7 @@ serde-wasm-bindgen = "0.6.5"
 stylance = "0.8.4"
 wasm-bindgen = "=0.2.127"
 web-sys = { version = "*", features = [
+    "Clipboard",
     "ImageData",
     "KeyboardEventInit",
     "OffscreenCanvas",

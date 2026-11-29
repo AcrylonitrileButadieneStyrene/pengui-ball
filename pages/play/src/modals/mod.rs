@@ -1,3 +1,5 @@
+use std::sync::Arc;
+
 use leptos::prelude::*;
 
 pub mod badge_list;
@@ -5,6 +7,7 @@ pub mod cors;
 pub mod expeds;
 pub mod login;
 pub mod logout;
+pub mod moderation;
 pub mod saves;
 pub mod screenshots;
 pub mod settings;
@@ -12,7 +15,7 @@ pub mod themes;
 
 stylance::import_style!(pub style, "mod.module.css");
 
-#[derive(Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum Modals {
     BadgeList,
     Cors,
@@ -23,6 +26,7 @@ pub enum Modals {
     Screenshots,
     Settings,
     Themes,
+    Moderation(Arc<str>),
 }
 
 #[component]
@@ -54,7 +58,7 @@ pub fn Modal(when: Modals, children: Children) -> impl IntoView {
         };
 
         let which = state.modal.get();
-        if which == Some(when) {
+        if which.as_ref() == Some(&when) {
             // the result just indicates if the dialog was opened non-modally
             // which it never will be unless someone's script messes with it
             // https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal
