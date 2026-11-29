@@ -107,7 +107,9 @@ impl Parser {
             OutputToken::Emoji { id, url, big: F } => {
                 format!(r#"<img src="{url}" title="{id}" class="emoji">"#)
             }
-            OutputToken::Screenshot { url } => format!(r#"<img src="{url}" class="screenshot">"#),
+            OutputToken::Screenshot { url } => {
+                format!(r#"<img src="{url}" class="screenshot" crossorigin>"#)
+            }
             OutputToken::Text(text) => text,
         }
     }
