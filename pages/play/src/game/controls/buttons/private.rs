@@ -12,7 +12,7 @@ pub fn Private(children: Children) -> impl IntoView {
 
     let mut last_sent = None;
     Effect::new(move || {
-        if state.session.is_connected.get() {
+        if !state.session.is_connected.get() {
             last_sent = None;
             return;
         }
