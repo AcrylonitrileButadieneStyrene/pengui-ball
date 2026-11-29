@@ -2,5 +2,9 @@
     position: absolute;
     display: flex;
     flex-direction: column;
-    width: min-content;
+    width: fit-content;
+    background-color: black;
+    border: solid 4px;
+    border-image: var(--ui-theme-border);
+    padding: 12px;
 }

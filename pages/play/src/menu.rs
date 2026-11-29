@@ -46,6 +46,11 @@ pub fn ContextMenu() -> impl IntoView {
 
 #[component]
 fn RenderContext(context: ActiveContext) -> impl IntoView {
-    view! {
+    match context {
+        ActiveContext::UserSelected(_uuid) => view! {
+            <button>Add Friend</button>
+            <button>Mention</button>
+        }
+        .into_any(),
     }
 }
