@@ -2,9 +2,19 @@ use std::str::FromStr as _;
 
 use leptos::prelude::*;
 
-#[derive(Clone, Copy, Default, strum::IntoStaticStr, strum::EnumString)]
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    PartialEq,
+    Eq,
+    serde::Serialize,
+    serde::Deserialize,
+    strum::IntoStaticStr,
+    strum::EnumString,
+)]
 #[repr(u8)]
-enum NameTagMode {
+pub enum NameTagMode {
     None = 0,
     #[default]
     Classic,
@@ -15,12 +25,15 @@ enum NameTagMode {
 #[island]
 pub fn NameTags() -> impl IntoView {
     let state = crate::state();
-    let (selected, set_selected) = signal(NameTagMode::default());
+    let selected = || state.settings.game.get().nametag_mode;
 
     let on_change = move |event| {
         let value = event_target_value(&event);
         if let Ok(mode) = NameTagMode::from_str(&value) {
-            set_selected(mode);
+            state
+                .settings
+                .game
+                .update(|settings| settings.nametag_mode = mode);
         }
     };
 

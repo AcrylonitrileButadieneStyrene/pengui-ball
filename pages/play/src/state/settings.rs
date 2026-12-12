@@ -16,6 +16,7 @@ pub struct GameSettings {
     pub private_mode: u8,
     pub muted: bool,
     pub chat_hidden: bool,
+    pub nametag_mode: crate::modals::settings::nametags::NameTagMode,
 }
 
 impl State {

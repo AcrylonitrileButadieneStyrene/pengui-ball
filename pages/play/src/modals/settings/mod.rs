@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-mod nametags;
+pub mod nametags;
 mod volume;
 
 #[component]
