@@ -8,9 +8,10 @@ use crate::{
         session::Command,
     },
     state::chat::{MessageDestination, message::MessageItem},
+    states::players::player::PlayerStoreFields as _,
 };
 
-stylance::import_style!(pub style, "text_box.module.css");
+stylance::import_style!(pub style, "input.module.css");
 
 #[island]
 pub fn TextBox() -> impl IntoView {
@@ -37,14 +38,21 @@ pub fn TextBox() -> impl IntoView {
     let on_keypress = move |event: leptos::ev::KeyboardEvent| {
         if event.key() == "Enter" {
             event.prevent_default();
-            let this = event_target::<HtmlDivElement>(&event);
 
-            if let Some(content) = this.text_content()
-                && !content.is_empty()
-            {
-                send(state, content);
+            let no_name = state.players.local.name().get_untracked().is_none();
+            let no_account = !state.api.has_account.get_untracked();
+            if no_name && no_account {
+                state.modal.set(Some(crate::modals::Modals::GuestName));
+            } else {
+                let this = event_target::<HtmlDivElement>(&event);
+
+                if let Some(content) = this.text_content()
+                    && !content.is_empty()
+                {
+                    send(state, content);
+                }
+                this.set_text_content(None);
             }
-            this.set_text_content(None);
         }
     };
 

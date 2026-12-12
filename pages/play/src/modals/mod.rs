@@ -1,10 +1,9 @@
-use std::sync::Arc;
-
 use leptos::prelude::*;
 
 pub mod badge_list;
 pub mod cors;
 pub mod expeds;
+pub mod guest_name;
 pub mod login;
 pub mod logout;
 pub mod moderation;
@@ -15,18 +14,19 @@ pub mod themes;
 
 stylance::import_style!(pub style, "mod.module.css");
 
-#[derive(Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum Modals {
     BadgeList,
     Cors,
     Expeds,
+    GuestName,
     LogIn,
     LogOut,
+    Moderation,
     Saves,
     Screenshots,
     Settings,
     Themes,
-    Moderation(Arc<str>),
 }
 
 #[component]
@@ -35,6 +35,7 @@ pub fn Modals() -> impl IntoView {
         <badge_list::Modal />
         <cors::Modal />
         <expeds::Modal />
+        <guest_name::Modal />
         <login::Modal />
         <logout::Modal />
         <saves::Modal />

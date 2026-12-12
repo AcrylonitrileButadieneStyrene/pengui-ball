@@ -16,7 +16,7 @@ pub fn Chat() -> impl IntoView {
                 <ChatMessages />
             </Scroller>
         </div>
-        <input::ChatInput />
+        <input::TextBox />
         <channels::Channels />
     }
     .into_any()

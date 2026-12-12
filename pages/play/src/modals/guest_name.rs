@@ -1,18 +1,18 @@
 use leptos::prelude::*;
 
-use crate::{sidebar::session::Command, states::players::player::PlayerStoreFields};
+use crate::{sidebar::session::Command, states::players::player::PlayerStoreFields as _};
 
 stylance::import_style!(pub style, "guest_name.module.css");
 
 #[component]
-pub fn GuestName() -> impl IntoView {
+pub fn Modal() -> impl IntoView {
     view! {
-        <div class=style::container>
+        <super::Modal when=super::Modals::GuestName>
             <div>You must set a nickname before you can chat.</div>
             <div>* Maximum 10 characters</div>
             <div>* Alphanumeric characters only</div>
             <Input />
-        </div>
+        </super::Modal>
     }
 }
 
@@ -42,5 +42,5 @@ fn Input() -> impl IntoView {
         }
     });
 
-    view! { <input on:keydown=on_keydown /> }
+    view! { <input class=style::input on:keydown=on_keydown /> }
 }

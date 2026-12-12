@@ -74,8 +74,8 @@ fn RenderContext(context: ActiveContext, state: &'static crate::state::PlayState
             };
 
             let on_click_moderate = {
-                let value = Some(crate::modals::Modals::Moderation(uuid.clone()));
-                move |_| state.modal.set(value.clone())
+                let value = Some(crate::modals::Modals::Moderation);
+                move |_| state.modal.set(value)
             };
 
             view! {
