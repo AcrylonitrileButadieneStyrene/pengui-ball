@@ -37,4 +37,5 @@ ssr = [
     "leptos-use-signal-debounce-throttle/ssr",
     "leptos-use-storage/ssr",
     "leptos-use-websocket/ssr",
+    "shared/ssr",
 ]

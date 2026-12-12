@@ -43,7 +43,7 @@ pub fn Play() -> impl IntoView {
     let motd = config.motd.clone().map(|motd| {
         view! {
             <pre>
-                <code>{motd}</code>
+            <code>{motd}</code>
             </pre>
         }
     });
@@ -55,10 +55,11 @@ pub fn Play() -> impl IntoView {
 
     let permission = config.current_game.permission;
 
+    let i18n = i18n::use_i18n();
     view! {
         <leptos_meta::Link rel="stylesheet" href="/css/play.css" />
         <leptos_meta::Link rel="stylesheet" href="/css/themes.css" />
-        <leptos_meta::Title text=format!("{} Online - YNOproject", config.current_game.name) />
+        <leptos_meta::Title text=i18n::t_string!(i18n, meta_title, game = &config.current_game.name) />
         <leptos_meta::Meta
             name="description"
             content=format!(

@@ -10,24 +10,17 @@ workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+badge_tools.path = "../pages/badge_tools"
 console_error_panic_hook = { version = "0.1", optional = true }
+engine.path = "../pages/engine"
+home.path = "../pages/home"
+i18n.path = "../i18n"
 leptos.workspace = true
 leptos_meta.workspace = true
 leptos_router.workspace = true
-# leptos-use.workspace = true
+play.path = "../pages/play"
 wasm-bindgen.workspace = true
 
-# local crates
-badge_tools.path = "../pages/badge_tools"
-engine.path = "../pages/engine"
-home.path = "../pages/home"
-play.path = "../pages/play"
-
 [features]
-hydrate = ["dep:console_error_panic_hook", "leptos/hydrate"]
-ssr = [
-    "leptos/ssr",
-    "leptos_meta/ssr",
-    "leptos_router/ssr",
-    # "leptos-use/ssr"
-]
+hydrate = ["dep:console_error_panic_hook", "leptos/hydrate", "i18n/hydrate"]
+ssr = ["leptos/ssr", "leptos_meta/ssr", "leptos_router/ssr", "i18n/ssr"]

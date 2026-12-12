@@ -24,6 +24,7 @@ gloo-net = { version = "0.8.0", default-features = false, features = [
 indexmap = { version = "2.14.2", features = ["serde"] }
 jiff = { version = "1.0.2", features = ["js", "serde"] }
 leptos = { version = "0.8.23", features = ["nightly", "islands"] }
+leptos_i18n = "0.6"
 leptos_router = { version = "0.8.17", features = ["nightly"] }
 leptos_meta = "0.8.7"
 leptos-use-mouse = "0.20.1"

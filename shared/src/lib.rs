@@ -31,7 +31,9 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                 <HydrationScripts options islands=true />
             </head>
             <body>
-                <App />
+                <i18n::I18nContextProvider>
+                    <App />
+                </i18n::I18nContextProvider>
             </body>
         </html>
     }
