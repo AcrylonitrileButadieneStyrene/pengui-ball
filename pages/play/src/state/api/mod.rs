@@ -15,7 +15,7 @@ impl State {
 
         Self {
             user,
-            user_screenshots: screenshots::resource(game),
+            user_screenshots: screenshots::resource(),
             has_account: Signal::derive(move || {
                 user.read()
                     .as_ref()
