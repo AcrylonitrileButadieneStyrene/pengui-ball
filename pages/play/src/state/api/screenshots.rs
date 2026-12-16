@@ -25,8 +25,7 @@ pub struct Screenshot {
 
 pub fn resource(game: &str) -> LocalResource<Vec<Screenshot>> {
     let endpoint: std::sync::Arc<str> =
-        format!("https://api.ynoproject.net/{game}/api/screenshot?command=getPlayerScreenshots")
-            .into();
+        format!("https://api.ynoproject.net//secure/screenshots/mine/").into();
     LocalResource::new(move || {
         let endpoint = endpoint.clone();
         async move {
