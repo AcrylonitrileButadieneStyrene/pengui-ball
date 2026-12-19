@@ -35,5 +35,21 @@
 }
 
 .options {
-    
+    display: flex;
+    justify-content: space-between;
+    padding: 0 0 2px;
+}
+
+.options button {
+    background: 0;
+    border: 0;
+}
+
+.options svg {
+    stroke: white;
+    width: 24px;
+}
+
+.public:not(:global(.enabled)) {
+    opacity: 0.5;
 }
