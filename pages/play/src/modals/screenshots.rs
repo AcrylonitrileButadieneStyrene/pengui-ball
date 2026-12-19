@@ -50,6 +50,7 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
     let (spoiler, set_spoiler) = signal(screenshot.spoiler);
     let (likes, set_likes) = signal(screenshot.likes);
     let (liked, set_liked) = signal(screenshot.liked);
+    leptos::logging::log!("liked is {}", liked.get_untracked());
 
     let location = locations::Location {
         game: screenshot.game.clone(),
@@ -91,15 +92,16 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
 
     Effect::new({
         let mut init = true;
+        let id = screenshot.id.clone();
         move || {
             let public = public();
             let spoiler = spoiler();
 
-            if init {
-                init = false;
-            } else {
-                leptos::logging::log!("setting public={public}, spoiler={spoiler}")
+            if !init {
+                patch(id.clone(), public, spoiler)
             }
+
+            init = false;
         }
     });
 
@@ -108,11 +110,11 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
         move || {
             let liked = liked();
 
-            if init {
-                init = false;
-            } else {
-                leptos::logging::log!("setting liked={liked}")
+            if !init {
+                like(screenshot.id.clone(), liked);
             }
+
+            init = false;
         }
     });
 
@@ -127,7 +129,7 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
                 <label class=style::public class=("pop-out", true)>
                     <input
                         type="checkbox"
-                        value=public
+                        checked=public
                         on:input=toggle_public
                     />
                     <svg viewBox="0 0 18 18">
@@ -138,18 +140,18 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
                     <label class=style::liked>
                         <input
                             type="checkbox"
-                            value=liked
+                            checked=liked
                             on:input=toggle_liked
                         />
                         <svg viewBox="0 0 18 18">
                             <path d="m16.65 2c-1.875-2.025-4.875-1.95-6.825 0.075l-0.825 0.975-0.825-0.975c-1.95-2.025-4.95-2.1-6.75-0.075h-0.075c-1.8 1.95-1.8 5.25 0.15 7.275l4.05 4.425 3.45 3.675 3.3-3.6 4.2-4.5c1.95-2.025 1.95-5.325 0.15-7.275z"></path>
                         </svg>
                     </label>
-                    <div>C</div>
+                    <div>{likes}</div>
                     <label class=style::spoiler>
                         <input
                             type="checkbox"
-                            value=spoiler
+                            checked=spoiler
                             on:input=toggle_spoiler
                         />
                         <svg viewBox="0 0 18 18">
@@ -171,7 +173,13 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
 
 fn patch(id: Arc<str>, public: bool, spoiler: bool) {
     leptos::task::spawn_local(async move {
-        if let Err(err) = patch_inner(&id, public, spoiler).await {
+        if let Err(err) = gloo_net::http::Request::patch(&format!(
+            "https://api.ynoproject.net/secure/screenshots/{id}?public={public}&spoiler={spoiler}"
+        ))
+        .credentials(leptos::web_sys::RequestCredentials::Include)
+        .send()
+        .await
+        {
             window()
                 .alert_with_message(&format!("error while patching screenshot: {err}"))
                 .unwrap();
@@ -179,13 +187,23 @@ fn patch(id: Arc<str>, public: bool, spoiler: bool) {
     });
 }
 
-async fn patch_inner(id: &str, public: bool, spoiler: bool) -> Result<(), gloo_net::Error> {
-    gloo_net::http::Request::patch(&format!(
-        "https://api.ynoproject.net/secure/screenshots/{id}?public={public}&spoiler={spoiler}"
-    ))
-    .credentials(leptos::web_sys::RequestCredentials::Include)
-    .send()
-    .await?;
-
-    Ok(())
+fn like(id: Arc<str>, liked: bool) {
+    leptos::task::spawn_local(async move {
+        if let Err(err) = gloo_net::http::RequestBuilder::new(&format!(
+            "https://api.ynoproject.net/secure/screenshots/{id}/likes"
+        ))
+        .method(if liked {
+            gloo_net::http::Method::PUT
+        } else {
+            gloo_net::http::Method::DELETE
+        })
+        .credentials(leptos::web_sys::RequestCredentials::Include)
+        .send()
+        .await
+        {
+            window()
+                .alert_with_message(&format!("error while setting screenshot like: {err}"))
+                .unwrap();
+        }
+    });
 }
