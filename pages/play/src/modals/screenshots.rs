@@ -72,17 +72,9 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
         screenshot.game, screenshot.system,
     );
 
-    let update_properties = move |_event| {
-        leptos::logging::log!(
-            "setting to public = {}, spoiler = {}",
-            public.get_untracked(),
-            spoiler.get_untracked()
-        );
-    };
-
-    let update_liked = move |_event| {
-        leptos::logging::log!("setting to liked = {}", liked.get());
-    };
+    let toggle_public = move |_event| set_public.update(|value| *value ^= true);
+    let toggle_liked = move |_event| set_liked.update(|value| *value ^= true);
+    let toggle_spoiler = move |_event| set_spoiler.update(|value| *value ^= true);
 
     let delete = move |_event| {
         if window()
@@ -92,6 +84,33 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
             leptos::logging::log!("deleting screenshot");
         }
     };
+
+    Effect::new({
+        let mut init = true;
+        move || {
+            let public = public();
+            let spoiler = spoiler();
+
+            if init {
+                init = false;
+            } else {
+                leptos::logging::log!("setting public={public}, spoiler={spoiler}")
+            }
+        }
+    });
+
+    Effect::new({
+        let mut init = true;
+        move || {
+            let liked = liked();
+
+            if init {
+                init = false;
+            } else {
+                leptos::logging::log!("setting liked={liked}")
+            }
+        }
+    });
 
     view! {
         <div
@@ -104,8 +123,8 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
                 <label class=style::checkbox class=("pop-out", true)>
                     <input
                         type="checkbox"
-                        bind:checked=(public, set_public)
-                        on:input=update_properties
+                        value=public
+                        on:input=toggle_public
                     />
                     <svg viewBox="0 0 18 18">
                         <path d="m9 0a1 1 0 0 0 0 18 1 1 0 0 0 0-18v18q-10-9 0-18 10 9 0 18m-7.5-4q7.5-3 15 0m-15-10q7.5 2 15 0m-16.5 5h18" />
@@ -115,8 +134,8 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
                     <label class=style::checkbox>
                         <input
                             type="checkbox"
-                            bind:checked=(liked, set_liked)
-                            on:input=update_liked
+                            value=liked
+                            on:input=toggle_liked
                         />
                         <svg viewBox="0 0 18 18">
                             <path d="m16.65 2c-1.875-2.025-4.875-1.95-6.825 0.075l-0.825 0.975-0.825-0.975c-1.95-2.025-4.95-2.1-6.75-0.075h-0.075c-1.8 1.95-1.8 5.25 0.15 7.275l4.05 4.425 3.45 3.675 3.3-3.6 4.2-4.5c1.95-2.025 1.95-5.325 0.15-7.275z"></path>
@@ -126,8 +145,8 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
                     <label class=style::checkbox>
                         <input
                             type="checkbox"
-                            bind:checked=(spoiler, set_spoiler)
-                            on:input=update_properties
+                            value=spoiler
+                            on:input=toggle_spoiler
                         />
                         <svg viewBox="0 0 18 18">
                             <path d="m0 9c2-3 6-5 9-5s7 1 9 5m-18 0c2 3 6 5 9 5s7-1 9-5m-9-3a1 1 0 0 0 0 6 1 1 0 0 0 0 -6"></path>
