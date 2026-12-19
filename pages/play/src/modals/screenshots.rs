@@ -71,7 +71,7 @@ fn screenshot() -> impl Fn(&Screenshot) -> AnyView {
                 class=("pop-out", true)
                 style=("--ui-theme-border-url", border)
             >
-                <img src=image loading="lazy" />
+                <img src=image loading="lazy" crossorigin />
                 <div style=("background-image", background)></div>
                 <locations::Location location />
             </div>
