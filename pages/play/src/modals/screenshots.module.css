@@ -37,7 +37,7 @@
 .options {
     display: flex;
     justify-content: space-between;
-    padding: 0 0 2px;
+    padding: 2px 0 0;
 }
 
 .options button {
@@ -50,10 +50,18 @@
     width: 24px;
 }
 
-.public:not(:global(.enabled)) {
+.options input {
+    display: none;
+}
+
+.public:not(:has(input:checked)) {
     opacity: 0.5;
 }
 
-.checkbox input {
+.liked:has(input:checked) {
+    fill: white;
+}
+
+.spoiler:not(:has(input:checked)) path:nth-child(2) {
     display: none;
 }

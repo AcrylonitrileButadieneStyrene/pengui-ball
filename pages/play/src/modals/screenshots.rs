@@ -73,8 +73,12 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
     );
 
     let toggle_public = move |_event| set_public.update(|value| *value ^= true);
-    let toggle_liked = move |_event| set_liked.update(|value| *value ^= true);
     let toggle_spoiler = move |_event| set_spoiler.update(|value| *value ^= true);
+    let toggle_liked = move |_event| {
+        let liked = liked.get_untracked();
+        set_liked(!liked);
+        set_likes(likes.get_untracked() + u16::from(!liked) * 2 - 1)
+    };
 
     let delete = move |_event| {
         if window()
@@ -120,7 +124,7 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
         >
             <img src=image loading="lazy" crossorigin />
             <div class=style::options style=("background-image", background)>
-                <label class=style::checkbox class=("pop-out", true)>
+                <label class=style::public class=("pop-out", true)>
                     <input
                         type="checkbox"
                         value=public
@@ -131,7 +135,7 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
                     </svg>
                 </label>
                 <Show when=public fallback=|| ()>
-                    <label class=style::checkbox>
+                    <label class=style::liked>
                         <input
                             type="checkbox"
                             value=liked
@@ -142,7 +146,7 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
                         </svg>
                     </label>
                     <div>C</div>
-                    <label class=style::checkbox>
+                    <label class=style::spoiler>
                         <input
                             type="checkbox"
                             value=spoiler
