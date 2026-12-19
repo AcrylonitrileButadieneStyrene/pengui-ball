@@ -1,3 +1,5 @@
+use std::sync::Arc;
+
 use leptos::prelude::*;
 
 pub mod screenshots;
@@ -5,7 +7,7 @@ pub mod user;
 
 pub struct State {
     pub user: LocalResource<Result<user::User, user::UserError>>,
-    pub user_screenshots: LocalResource<Vec<screenshots::Screenshot>>,
+    pub user_screenshots: LocalResource<Vec<Arc<screenshots::Screenshot>>>,
     pub has_account: Signal<bool>,
 }
 
