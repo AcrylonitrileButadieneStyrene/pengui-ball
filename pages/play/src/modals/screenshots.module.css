@@ -53,3 +53,7 @@
 .public:not(:global(.enabled)) {
     opacity: 0.5;
 }
+
+.checkbox input {
+    display: none;
+}
