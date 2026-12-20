@@ -1,5 +1,4 @@
-#![allow(non_snake_case)]
-#![allow(clippy::empty_enums)]
+#![allow(non_snake_case, clippy::empty_enums)]
 
 use std::sync::Arc;
 

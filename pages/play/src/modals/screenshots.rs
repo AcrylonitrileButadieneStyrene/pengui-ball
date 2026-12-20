@@ -78,7 +78,7 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
     let toggle_liked = move |_event| {
         let liked = liked.get_untracked();
         set_liked(!liked);
-        set_likes(likes.get_untracked() + u16::from(!liked) * 2 - 1)
+        set_likes(likes.get_untracked() + u16::from(!liked) * 2 - 1);
     };
 
     let delete = move |_event| {
@@ -98,7 +98,7 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
             let spoiler = spoiler();
 
             if !init {
-                patch(id.clone(), public, spoiler)
+                patch(id.clone(), public, spoiler);
             }
 
             init = false;

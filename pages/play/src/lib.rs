@@ -1,9 +1,5 @@
-#![feature(nonpoison_mutex)]
-#![feature(sync_nonpoison)]
-#![feature(random)]
-#![feature(impl_trait_in_fn_trait_return)]
-#![allow(non_snake_case)]
-#![allow(clippy::empty_enums)]
+#![feature(nonpoison_mutex, sync_nonpoison, random, impl_trait_in_fn_trait_return)]
+#![allow(non_snake_case, clippy::empty_enums)]
 
 use leptos::prelude::*;
 

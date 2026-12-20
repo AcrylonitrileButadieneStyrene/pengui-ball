@@ -1,8 +1,5 @@
-#![feature(nonpoison_mutex)]
-#![feature(sync_nonpoison)]
-#![allow(non_snake_case)]
-#![allow(clippy::cast_precision_loss)]
-#![allow(clippy::empty_enums)]
+#![feature(nonpoison_mutex, sync_nonpoison)]
+#![allow(non_snake_case, clippy::cast_precision_loss, clippy::empty_enums)]
 
 use std::sync::Arc;
 

@@ -30,6 +30,7 @@ pub struct PlayState {
     pub settings: settings::State,
     pub modal: RwSignal<Option<crate::modals::Modals>>,
     pub menu: RwSignal<Option<crate::menu::ActiveContext>>,
+    pub moderation_selected: RwSignal<Option<Arc<str>>>,
 
     pub badges: crate::states::Badges,
     pub players: crate::states::Players,
@@ -58,6 +59,7 @@ impl PlayState {
             settings: settings::State::new(&game_id),
             modal: RwSignal::new(None),
             menu: RwSignal::new(None),
+            moderation_selected: RwSignal::default(),
 
             badges: Arc::new(crate::states::badges::Badges::new(&game_id)),
             players: Arc::new(crate::states::players::Players::new()),

@@ -1,6 +1,4 @@
-#![feature(nonpoison_mutex)]
-#![feature(sync_nonpoison)]
-#![feature(iter_intersperse)]
+#![feature(nonpoison_mutex, sync_nonpoison, iter_intersperse)]
 #![allow(clippy::empty_enums)]
 
 mod component;
