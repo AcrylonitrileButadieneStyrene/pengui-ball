@@ -13,6 +13,7 @@ mod modals;
 mod sidebar;
 mod state;
 mod states;
+mod svgs;
 
 pub type State = &'static state::PlayState;
 
@@ -75,6 +76,7 @@ pub fn Play() -> impl IntoView {
 
         <PermissionDisclaimer permission />
         {motd}
+        <svgs::Svgs />
     }
     .into_any()
 }
