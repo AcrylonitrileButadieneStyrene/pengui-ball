@@ -81,12 +81,15 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
         set_likes(likes.get_untracked() + u16::from(!liked) * 2 - 1);
     };
 
-    let delete = move |_event| {
-        if window()
-            .confirm_with_message("Are you sure you want to delete this screenshot?")
-            .unwrap_or_default()
-        {
-            leptos::logging::log!("deleting screenshot");
+    let delete = {
+        let id = screenshot.id.clone();
+        move |_event| {
+            if window()
+                .confirm_with_message("Are you sure you want to delete this screenshot?")
+                .unwrap_or_default()
+            {
+                delete(id.clone());
+            }
         }
     };
 
@@ -157,6 +160,22 @@ fn Screenshot(screenshot: Arc<Screenshot>) -> impl IntoView {
             <locations::Location location />
         </div>
     }
+}
+
+fn delete(id: Arc<str>) {
+    leptos::task::spawn_local(async move {
+        if let Err(err) = gloo_net::http::Request::delete(&format!(
+            "https://api.ynoproject.net/secure/screenshots/{id}"
+        ))
+        .credentials(leptos::web_sys::RequestCredentials::Include)
+        .send()
+        .await
+        {
+            window()
+                .alert_with_message(&format!("error while deleting screenshot: {err}"))
+                .unwrap();
+        }
+    });
 }
 
 fn patch(id: Arc<str>, public: bool, spoiler: bool) {
