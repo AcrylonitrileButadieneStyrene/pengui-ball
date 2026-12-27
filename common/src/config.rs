@@ -32,7 +32,7 @@ impl std::hash::Hash for Game {
 
 #[derive(Debug, Default, Clone, Copy, serde::Serialize, serde::Deserialize)]
 pub enum PermissionStatus {
-    Yume1kki,
+    // Yume1kki,
     Yume2kki,
     #[default]
     Permitted,

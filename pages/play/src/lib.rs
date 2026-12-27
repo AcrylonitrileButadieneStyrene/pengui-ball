@@ -85,7 +85,7 @@ pub fn Play() -> impl IntoView {
 fn PermissionDisclaimer(permission: common::config::PermissionStatus) -> impl IntoView {
     use common::config::PermissionStatus;
     let text = match permission {
-        PermissionStatus::Yume1kki => "Pending approval from developer/publisher",
+        // PermissionStatus::Yume1kki => "Pending approval from developer/publisher",
         PermissionStatus::Yume2kki => "Hosted with permission from the Yume 2kki developers",
         // PermissionStatus::CU => "Original disappointment by the YNOproject community",
         PermissionStatus::Permitted => "Hosted with permission from the developer(s)",
